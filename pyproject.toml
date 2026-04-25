@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "options-alpha"
+version = "0.1.0"
+description = "Research platform for SPY/QQQ short-dated options strategies."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "pandas",
+    "numpy",
+    "scipy",
+    "yfinance",
+    "py-vollib",
+    "scikit-learn",
+    "plotly",
+    "dash",
+    "quantstats",
+    "pytest",
+    "ruff",
+    "black",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "black"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.black]
+line-length = 120
+target-version = ["py39"]
+extend-exclude = '''
+/(
+  data_loader.py
+  |demo_enhanced_features.py
+  |greeks_calculator.py
+  |interactive_dashboard.py
+  |setup_github.py
+  |simple_dashboard.py
+  |start_dashboard.py
+  |test_dashboards.py
+  |visualization_dashboard.py
+)$
+'''
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+src = ["src", "tests"]
+extend-exclude = [
+    "data_loader.py",
+    "demo_enhanced_features.py",
+    "greeks_calculator.py",
+    "interactive_dashboard.py",
+    "setup_github.py",
+    "simple_dashboard.py",
+    "start_dashboard.py",
+    "test_dashboards.py",
+    "visualization_dashboard.py",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["E501"]
+per-file-ignores = {"trading_options.py" = ["E402"]}

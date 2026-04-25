@@ -1,0 +1,19 @@
+GitHub Publication Commands
+===========================
+
+Follow these commands to publish to GitHub:
+
+# Initialize and add files
+git add .
+git commit -m 'Initial commit: Enhanced Options Trading System'
+
+# Create repository on GitHub (via web interface)
+# Then connect local repo to GitHub:
+git remote add origin https://github.com/yourusername/enhanced-options-trading.git
+git branch -M main
+git push -u origin main
+
+# For future updates:
+git add .
+git commit -m 'Update: describe your changes'
+git push
